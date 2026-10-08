@@ -49,7 +49,7 @@ export default function Home() {
     <section className="location" id="location"><div className="location-map illustrated-map"><img src="/images/wolryeong-illustrated-map.jpg" alt="블루모먼트와 월령리 선인장 자생지를 잇는 해안 산책로 일러스트 지도"/><div className="map-marker marker-stay"><i/><span>블루모먼트</span></div><div className="map-marker marker-cactus"><i/><span>선인장 자생지</span></div></div><div className="location-copy"><p className="section-index">06 · LOCATION</p><h2>제주 서쪽,<br/>월령리 바다 앞</h2><address>제주특별자치도 제주시 한림읍<br/>월령1길 30-1, 201·202호</address><p>펜션 앞 주차 가능 · 네이버 지도에서<br/>‘블루모먼트’를 검색해 주세요.</p><div className="location-links"><a href={NAVER_MAP} target="_blank" rel="noreferrer">네이버 지도 ↗</a><a href="https://www.instagram.com/blue_moment.jeju" target="_blank" rel="noreferrer">Instagram ↗</a></div></div></section>
 
     <section className="booking-end"><p>YOUR BLUE MOMENT</p><h2>바다, 노을, 그리고<br/>우리만의 작은 휴가.</h2><a href={NAVER_BOOKING} target="_blank" rel="noreferrer">네이버에서 예약하기 ↗</a></section>
-    <footer><div className="footer-inner"><a className="brand footer-brand" href="#top"><img src="/images/blue-moment-logo.svg" alt="Blue moment"/></a><div><p>제주 제주시 한림읍 월령1길 30-1</p><p>0507-1337-4362</p></div><p>© BLUE MOMENT JEJU</p></div></footer>
+    <footer><div className="footer-inner"><a className="brand footer-brand" href="#top"><img src="/images/blue-moment-logo.svg" alt="Blue moment"/></a><div><p>제주 제주시 한림읍 월령1길 30-1</p><p>0507-1337-4362</p></div><p>© BLUE MOMENT JEJU<br/><a href="/privacy.html">개인정보 안내</a> · <a href="/privacy.html#analytics" data-analytics-settings="true">통계 수집 설정</a></p></div></footer>
     <a className="mobile-book" href={NAVER_BOOKING} target="_blank" rel="noreferrer">네이버 예약 <span>↗</span></a>
   </main>;
 }
