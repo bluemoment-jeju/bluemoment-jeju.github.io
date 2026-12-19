@@ -7,15 +7,29 @@
 - 건물 1층 24시간 무인편의점 안내
 - 네이버 예약 및 지도 연결
 
+## 픽셀 펜션 투어
+
+홈페이지 `/`의 픽셀 투어 메뉴를 누르면 `/tour/`의 2층 복도로 들어갑니다. 왼쪽은 202호, 오른쪽은 201호입니다. 투어 화면과 열린 창의 ‘홈페이지로’ 버튼으로 돌아올 수 있습니다.
+
+- 방향키 또는 WASD로 이동하고 별 근처에서 E 또는 스페이스바를 누릅니다. 별을 직접 누르면 자동으로 걸어갑니다.
+- M으로 지도를 열어 장소를 선택하고 Esc로 창을 닫습니다. 사진은 좌우 방향키로 넘깁니다.
+- 왼쪽 아래 계단을 내려가면 1층 계단 앞에 도착합니다. 그 자리에서 E를 누르면 2층으로 돌아갑니다. 오른쪽 편의점에서는 사진과 이용 안내를 볼 수 있습니다.
+- 이동 영역, 상호작용 범위와 사진은 `app/tour/world.ts`에 있습니다. 계단 경로는 `app/tour/useStairs.ts`에서 조정합니다.
+- 1층 마당은 처음 표시할 때 432×243 크기로 그립니다. `app/tour/yard.ts`의 팔레트는 배경에만 적용됩니다.
+
 ## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 ## Production build
 
 ```bash
-npm run build
+npm test
+npm run typecheck
+npm run build:pages
 ```
+
+Node.js 24를 권장합니다. `npm test`는 서버용 빌드와 테스트를 실행합니다. GitHub Pages용 정적 파일이 필요하면 마지막에 `npm run build:pages`를 실행해 `dist/pages`를 생성합니다.

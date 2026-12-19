@@ -25,17 +25,15 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Prepare static site
-        run: |
-          mkdir _site
-          cp static/index.html _site/index.html
-          tail -n +2 app/globals.css > _site/styles.css
-          sed -i "s#url('/images/#url('images/#g" _site/styles.css
-          cp -R public/. _site/
-          touch _site/.nojekyll
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:pages
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist/pages
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

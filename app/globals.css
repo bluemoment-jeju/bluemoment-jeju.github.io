@@ -119,3 +119,46 @@ footer{display:block;padding:0;background:#07162f;color:#fff;border-top:1px soli
 /* Preserve the original centered photo and shared bottom caption. */
 .amenity-card.amenity-kit>img,.amenity-card.amenity-kit:hover>img{filter:brightness(1.13) saturate(.94);object-position:center}
 @media(max-width:800px){.bathroom-section{grid-template-columns:1fr;gap:32px;padding:64px 24px 72px}.bathroom-copy{max-width:none}.bathroom-copy h2{font-size:34px;margin-bottom:24px}.bathroom-photo img{border-radius:20px}.bathroom-copy>p:not(.section-index){font-size:15px}.bathroom-copy>p.bathroom-lead{font-size:19px}}
+
+/* Pixel tour entry */
+.site-header nav { align-items: center; gap: clamp(18px, 2.4vw, 36px); }
+.site-header nav a { white-space: nowrap; }
+.tour-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 17px 3px 12px;
+  color: #122753;
+  background: #fff1cc;
+  border: 1px solid #fff7e5;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.tour-menu img { width: 25px; height: 36px; object-fit: contain; }
+.tour-menu:hover, .tour-menu:focus-visible { background: #ffdc83; }
+.hero .tour-invite {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin-top: 12px;
+  min-height: 40px;
+  color: #fff1cc;
+  font-weight: 600;
+  text-shadow: 0 1px 4px #102039;
+}
+.tour-invite:hover, .tour-invite:focus-visible { text-decoration: underline; text-underline-offset: 5px; }
+.tour-invite span { font-size: 1.4rem !important; }
+@media (max-width: 900px) {
+  .site-header { padding-inline: 15px; }
+  .site-header nav { gap: 16px; }
+  .site-header .nav-book { padding-inline: 14px; }
+}
+@media (max-width: 800px) {
+  .site-header { grid-template-columns: 1fr auto; }
+  .site-header nav { display: flex; }
+  .site-header nav > a:not(.tour-menu) { display: none; }
+  .tour-menu { padding: 2px 13px 2px 9px; }
+  .tour-menu img { width: 22px; height: 32px; }
+  .hero .tour-invite { gap: 7px; font-size: 14px !important; margin-top: 8px; }
+}

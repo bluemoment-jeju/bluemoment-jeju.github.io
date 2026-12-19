@@ -1,3 +1,4 @@
+import Link from "next/link";
 const NAVER_BOOKING = "https://m.place.naver.com/accommodation/1766550967/room";
 const NAVER_MAP = "https://map.naver.com/p/entry/place/1766550967";
 import RevealEffects from "./reveal-effects";
@@ -12,9 +13,9 @@ const roomDetails = [
 export default function Home() {
   return <main>
     <RevealEffects />
-    <header className="site-header"><a className="brand" href="#top" aria-label="블루모먼트 홈"><img src="/images/blue-moment-logo.svg" alt="Blue moment"/></a><nav aria-label="주요 메뉴"><a href="#story">공간</a><a href="#rooms">객실</a><a href="#amenities">시설</a><a href="#location">오시는 길</a></nav><a className="nav-book" href={NAVER_BOOKING} target="_blank" rel="noreferrer">네이버 예약</a></header>
+    <header className="site-header"><a className="brand" href="#top" aria-label="블루모먼트 홈"><img src="/images/blue-moment-logo.svg" alt="Blue moment"/></a><nav aria-label="주요 메뉴"><a href="#story">공간</a><a href="#rooms">객실</a><a href="#amenities">시설</a><a href="#location">오시는 길</a><Link className="tour-menu" href="/tour/"><img src="/images/tour-guest.svg" alt="" width="25" height="36"/>픽셀 투어</Link></nav><a className="nav-book" href={NAVER_BOOKING} target="_blank" rel="noreferrer">네이버 예약</a></header>
 
-    <section className="hero" id="top"><div className="hero-image" role="img" aria-label="블루모먼트 통창 너머로 펼쳐지는 제주 바다"/><div className="hero-shade"/><div className="hero-copy"><p className="eyebrow">WOLLYEONG · JEJU</p><h1>바다가<br/>머무는 창</h1><p className="hero-text">바다와 가장 가까운 곳에서<br/>제주의 푸른 순간을 오래 바라보세요.</p><a className="primary-button" href={NAVER_BOOKING} target="_blank" rel="noreferrer">머물 날짜 확인하기 <span>↗</span></a></div><div className="hero-note"><span>33°22′ N</span><span>바다 바로 앞 · 월령리</span></div></section>
+    <section className="hero" id="top"><div className="hero-image" role="img" aria-label="블루모먼트 통창 너머로 펼쳐지는 제주 바다"/><div className="hero-shade"/><div className="hero-copy"><p className="eyebrow">WOLLYEONG · JEJU</p><h1>바다가<br/>머무는 창</h1><p className="hero-text">바다와 가장 가까운 곳에서<br/>제주의 푸른 순간을 오래 바라보세요.</p><a className="primary-button" href={NAVER_BOOKING} target="_blank" rel="noreferrer">머물 날짜 확인하기 <span>↗</span></a><Link className="tour-invite" href="/tour/" aria-label="체크인 전에, 먼저 놀러 오세요! 픽셀 투어 시작하기">체크인 전에, 먼저 놀러 오세요! <span aria-hidden="true">→</span></Link></div><div className="hero-note"><span>33°22′ N</span><span>바다 바로 앞 · 월령리</span></div></section>
 
     <section className="intro" id="story"><p className="section-index">01 · THE VIEW</p><h2>여행의 목적지가<br/>창밖에 있습니다.</h2><div className="intro-grid"><p>현관을 열고 들어서는 순간, 벽 대신 바다가 맞이합니다. 낮에는 제주 특유의 푸른 물빛을, 해 질 무렵에는 월령리의 긴 노을을 소파에 앉아 누리는 곳.</p><div className="fact"><strong>0</strong><span>바다까지 필요한<br/>차량 이동 시간</span></div><div className="fact"><strong>24H</strong><span>건물 1층<br/>무인편의점</span></div></div><figure className="signage"><img src="/images/blue-moment-sign-enhanced.png" alt="블루모먼트 건물 외벽 공식 간판"/><figcaption><span>BLUE MOMENT SIGNATURE</span><p>월령리 바다 앞에서 만나는<br/>파란 점 하나의 작은 이정표</p></figcaption></figure></section>
 
