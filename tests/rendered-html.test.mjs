@@ -28,6 +28,8 @@ test("the pixel tour offers booking, both rooms and a visible return to the home
   const html = await response.text();
   assert.match(html, /블루모먼트 펜션 투어/);
   assert.match(html, /pixel-room\.png/);
+  assert.match(html, /pixel-yard\.png/);
+  assert.match(html, /<canvas[^>]*width="432"[^>]*height="243"/);
   assert.match(html, /201호 창밖 보기/);
   assert.match(html, /202호 거실/);
   assert.match(html, /1766550967\/room/);

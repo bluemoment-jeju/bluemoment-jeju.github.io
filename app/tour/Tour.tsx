@@ -17,15 +17,15 @@ function at(x: number, y: number) {
   return { left: x / WIDTH * 100 + "%", top: y / HEIGHT * 100 + "%" };
 }
 
-function Backdrop({ scene }: { scene: Scene }) {
+function Backdrop({ scene, active }: { scene: Scene; active: boolean }) {
   const surface = useRef<HTMLCanvasElement>(null);
-  return <>
+  return <span hidden={!active} aria-hidden="true">
     <img className="bm-backdrop" src={`/images/pixel-${scene}.png`} alt="" draggable={false}
-      fetchPriority="high" onLoad={event => {
+      fetchPriority={scene === "room" ? "high" : "low"} onLoad={event => {
         if (surface.current) drawYard(surface.current, event.currentTarget);
       }} />
-    {scene === "yard" && <canvas className="bm-backdrop" ref={surface} width={432} height={243} aria-hidden="true" />}
-  </>;
+    {scene === "yard" && <canvas className="bm-backdrop" ref={surface} width={432} height={243} />}
+  </span>;
 }
 
 function Twinkles({ scene }: { scene: Scene }) {
@@ -213,7 +213,9 @@ export default function Tour() {
             game.current?.focus({ preventScroll: true });
             if (walkable(scene, point)) go(point);
           }}>
-          <Backdrop key={scene} scene={scene} />
+          {/* Prepare the yard while guests explore upstairs and reuse it on every trip. */}
+          <Backdrop scene="room" active={scene === "room"} />
+          <Backdrop scene="yard" active={scene === "yard"} />
         </button>
         <Twinkles scene={scene} />
         {scene === "room" && <>
